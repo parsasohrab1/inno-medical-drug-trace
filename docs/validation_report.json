@@ -1,7 +1,7 @@
 {
   "package": "inno_medical_drug_trace",
-  "trl_claim": 4,
-  "data": "synthetic only",
+  "maturity_level_lab": 4,
+  "data": "synthetic only (lab regression gates)",
   "all_pass": true,
   "runs": [
     {
