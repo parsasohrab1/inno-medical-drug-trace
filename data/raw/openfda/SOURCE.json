@@ -1,0 +1,12 @@
+{
+  "source_name": "openFDA Drug Shortages bulk download",
+  "source_url": "https://download.open.fda.gov/drug/shortages/drug-shortages-0001-of-0001.json.zip",
+  "api_docs": "https://open.fda.gov/apis/drug/drugshortages/",
+  "license": "CC0 1.0 / U.S. Government work (https://open.fda.gov/license/)",
+  "download_date_utc": "2026-12-15",
+  "sha256": "e0074a0f5b3f59752addb8d1e89e494487b7ca4b993ffb2ce0c04c72c8b13fa8",
+  "bytes": 452214,
+  "extracted_file": "data/raw/openfda/drug-shortages-0001-of-0001.json",
+  "records": 1596,
+  "openfda_last_updated": "2026-12-11"
+}

@@ -1,6 +1,7 @@
 """Drug demand forecasting, shortage/expiry alerts and stock-transfer suggestions.
 
-Lab prototype on SYNTHETIC data only (TRL 4).
+Synthetic lab helpers remain for regression tests. Maturity level 5 evidence uses
+public FDA shortage timelines via `evaluate_public` / `evaluate-public` CLI.
 """
 import numpy as np
 

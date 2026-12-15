@@ -1,0 +1,112 @@
+{
+  "source_name": "ShortSupply daily openFDA shortage archive (GitHub)",
+  "source_repo": "https://github.com/MrMushu/shortsupply",
+  "license_note": "Underlying FDA/openFDA data is U.S. Government / CC0; ShortSupply archive layer CC BY 4.0 per project README",
+  "download_date_utc": "2026-12-15",
+  "snapshots_selected": [
+    {
+      "date": "2026-08-25",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-08-25.json",
+      "sha256": "0847b49cdb0760d59268dc70e5ad0f602f87a68f80db18b80eec11a86f6a4984",
+      "bytes": 2612553
+    },
+    {
+      "date": "2026-09-01",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-09-01.json",
+      "sha256": "ee670173b396845737275cab7b5aec7606e7fdad6e77e3dd86bfc1df69821589",
+      "bytes": 2627784
+    },
+    {
+      "date": "2026-09-08",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-09-08.json",
+      "sha256": "ecdf9d1d789785ee42c79332bc16954453648aa5af07af471decc728cae84ff7",
+      "bytes": 2655336
+    },
+    {
+      "date": "2026-09-15",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-09-15.json",
+      "sha256": "19d7acc3e8df86ca7cf6c48524f21e6b22c5cc6f13d35e31e429642389348733",
+      "bytes": 2634856
+    },
+    {
+      "date": "2026-09-22",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-09-22.json",
+      "sha256": "b613c15906fadba1f02cf2e3e9748aab85532e612e4e38ee5e256f2db01316cf",
+      "bytes": 2615216
+    },
+    {
+      "date": "2026-09-29",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-09-29.json",
+      "sha256": "a1e2b71bd354007e42d88b9975ccd95a78793af1e39caf99bcb0ae166c47fd57",
+      "bytes": 2573073
+    },
+    {
+      "date": "2026-10-06",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-10-06.json",
+      "sha256": "8b03e69a14cb9b1700beee18871df7ddc3028946defadaac2ee31341d8cc5049",
+      "bytes": 2520370
+    },
+    {
+      "date": "2026-10-13",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-10-13.json",
+      "sha256": "fb61db165c8fdafee65fbb1fee06d7b160bf1e49d1f36dc45738c6c2fd43ac7b",
+      "bytes": 2496843
+    },
+    {
+      "date": "2026-10-20",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-10-20.json",
+      "sha256": "0fe37d215ae4d5f3e8bd33a7467b9a0c6796fb44b2de0c5059dc46d7ce6e22e6",
+      "bytes": 2450760
+    },
+    {
+      "date": "2026-10-27",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-10-27.json",
+      "sha256": "d3e0b3980b3a2d5a672e93587e7e5ac17d3b77b97f293857b48e800f3171506c",
+      "bytes": 2451123
+    },
+    {
+      "date": "2026-11-03",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-11-03.json",
+      "sha256": "652001460178d9f38c5e61a1e0d8340be4dc3fca944369d9eebab89d37726481",
+      "bytes": 2462489
+    },
+    {
+      "date": "2026-11-10",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-11-10.json",
+      "sha256": "821b1a0e97764e2d2ce02c40375432c0b63cc0f56be64187112f754b5e24ada9",
+      "bytes": 2618230
+    },
+    {
+      "date": "2026-11-17",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-11-17.json",
+      "sha256": "bb3597924544311d11b76239d7ff8a2a0118917469bd888e10a3e7b352a0d565",
+      "bytes": 2611642
+    },
+    {
+      "date": "2026-11-25",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-11-25.json",
+      "sha256": "e28166882a7c91834ada9eb625bd68c93113839103d6512dc6df5645b1257994",
+      "bytes": 2594666
+    },
+    {
+      "date": "2026-12-02",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-12-02.json",
+      "sha256": "610a2559d4a4ca7aa6f29f97b44b2650977803c3368a7dac9e6156b800589052",
+      "bytes": 2598441
+    },
+    {
+      "date": "2026-12-09",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-12-09.json",
+      "sha256": "50f56c60c46df0d39b2afafaf146c38171d5f821931cd2d3483a3970b23bdb08",
+      "bytes": 2646462
+    },
+    {
+      "date": "2026-12-15",
+      "url": "https://raw.githubusercontent.com/MrMushu/shortsupply/main/data/snapshots/2026-12-15.json",
+      "sha256": "3d223d0ee04bc37a76ebf5f771639203c62c80960cc98de26bf0c810ccbee0bb",
+      "bytes": 2657562
+    }
+  ],
+  "changelog_sha256": "4b9eb9979dc6ced29aa29c0c714b3e9937960873047119f68cb5fd8bff82c7e7",
+  "latest_sha256": "3d223d0ee04bc37a76ebf5f771639203c62c80960cc98de26bf0c810ccbee0bb"
+}

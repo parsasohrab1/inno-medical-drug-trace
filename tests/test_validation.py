@@ -14,10 +14,11 @@ class TestValidation(unittest.TestCase):
             cli.write_tables(core.generate(1), d)
             self.assertTrue(any(f.endswith(".csv") for f in os.listdir(d)))
 
-    def test_trl4_criteria_hold_on_three_seeds(self):
+    def test_lab_synthetic_criteria_hold_on_three_seeds(self):
         rep = cli.validate(0, 3)
         failed = [(r["seed"], c["metric"], c["value"]) for r in rep["runs"] for c in r["criteria"] if not c["pass"]]
         self.assertEqual(failed, [])
+        self.assertEqual(rep.get("maturity_level_lab"), 4)
 
     def test_demo_runs(self):
         self.assertTrue(core.demo(0))
