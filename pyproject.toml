@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inno-medical-drug-trace"
-version = "0.4.0"
-description = "inno-medical-drug-trace: TRL 4 lab prototype validated on synthetic data"
+version = "0.5.0"
+description = "DrugTrace: short-horizon FDA drug-shortage risk ranking and incidence forecasting (maturity level 5 on public openFDA data)"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

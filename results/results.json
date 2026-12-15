@@ -1,0 +1,851 @@
+{
+  "product": "DrugTrace",
+  "package": "inno_medical_drug_trace",
+  "maturity_level": 5,
+  "maturity_claim": "Maturity level 5: validated prototype for short-horizon FDA drug-shortage resolution/persistence risk ranking and therapeutic-category incidence monitoring on public openFDA + ShortSupply snapshot archives (not clinical deployment, not inventory control, not procurement automation).",
+  "generated_at_utc": "2026-12-15T06:55:13.918307+00:00",
+  "datasets": {
+    "openfda": {
+      "source_name": "openFDA Drug Shortages bulk download",
+      "source_url": "https://download.open.fda.gov/drug/shortages/drug-shortages-0001-of-0001.json.zip",
+      "api_docs": "https://open.fda.gov/apis/drug/drugshortages/",
+      "license": "CC0 1.0 / U.S. Government work (https://open.fda.gov/license/)",
+      "download_date_utc": "2026-12-15",
+      "sha256": "e0074a0f5b3f59752addb8d1e89e494487b7ca4b993ffb2ce0c04c72c8b13fa8",
+      "bytes": 452214,
+      "extracted_file": "data/raw/openfda/drug-shortages-0001-of-0001.json",
+      "records": 1596,
+      "openfda_last_updated": "2026-12-11"
+    },
+    "shortsupply": {
+      "source_name": "ShortSupply daily openFDA shortage archive (GitHub)",
+      "source_repo": "https://github.com/MrMushu/shortsupply",
+      "license_note": "Underlying FDA/openFDA data is U.S. Government / CC0; ShortSupply archive layer CC BY 4.0 per project README",
+      "download_date_utc": "2026-12-15",
+      "n_snapshots_used": 17,
+      "snapshot_dates": [
+        "2026-08-25",
+        "2026-09-01",
+        "2026-09-08",
+        "2026-09-15",
+        "2026-09-22",
+        "2026-09-29",
+        "2026-10-06",
+        "2026-10-13",
+        "2026-10-20",
+        "2026-10-27",
+        "2026-11-03",
+        "2026-11-10",
+        "2026-11-17",
+        "2026-11-25",
+        "2026-12-02",
+        "2026-12-09",
+        "2026-12-15"
+      ],
+      "changelog_sha256": "4b9eb9979dc6ced29aa29c0c714b3e9937960873047119f68cb5fd8bff82c7e7",
+      "latest_sha256": "3d223d0ee04bc37a76ebf5f771639203c62c80960cc98de26bf0c810ccbee0bb"
+    }
+  },
+  "persistence_ranking": {
+    "task": "short_horizon_shortage_resolution_and_persistence_ranking",
+    "snapshot_dates": [
+      "2026-08-25",
+      "2026-09-01",
+      "2026-09-08",
+      "2026-09-15",
+      "2026-09-22",
+      "2026-09-29",
+      "2026-10-06",
+      "2026-10-13",
+      "2026-10-20",
+      "2026-10-27",
+      "2026-11-03",
+      "2026-11-10",
+      "2026-11-17",
+      "2026-11-25",
+      "2026-12-02",
+      "2026-12-09",
+      "2026-12-15"
+    ],
+    "n_snapshots": 17,
+    "horizons": {
+      "14": {
+        "protocol": "walk_forward_temporal",
+        "label_primary": "resolved_or_delisted_within_horizon",
+        "train_min_origins": 4,
+        "test_origins": [
+          "2026-09-22",
+          "2026-09-29",
+          "2026-10-06",
+          "2026-10-13",
+          "2026-10-20",
+          "2026-10-27",
+          "2026-11-03",
+          "2026-11-10",
+          "2026-11-17",
+          "2026-11-25",
+          "2026-12-02"
+        ],
+        "n_test": 12313,
+        "resolution_model_logistic_ridge": {
+          "n": 12313,
+          "prevalence": 0.01331925607081946,
+          "auroc": {
+            "point": 0.5337654509354378,
+            "lo": 0.4827172271263576,
+            "hi": 0.5855235044692145
+          },
+          "ap": {
+            "point": 0.017089028881174362,
+            "lo": 0.013260533631157152,
+            "hi": 0.021942821150006606
+          },
+          "precision_at_50": 0.0,
+          "precision_at_100": 0.03,
+          "brier": 0.01329387352536586
+        },
+        "resolution_baseline_younger_age": {
+          "n": 12313,
+          "prevalence": 0.01331925607081946,
+          "auroc": {
+            "point": 0.5973193116366097,
+            "lo": 0.5575782674129439,
+            "hi": 0.63234518679351
+          },
+          "ap": {
+            "point": 0.01644929687256473,
+            "lo": 0.013714497052879505,
+            "hi": 0.019749426847319018
+          },
+          "precision_at_50": 0.0,
+          "precision_at_100": 0.0,
+          "brier": 0.01331925607081946
+        },
+        "resolution_baseline_less_severe_availability": {
+          "n": 12313,
+          "prevalence": 0.01331925607081946,
+          "auroc": {
+            "point": 0.48912035317571056,
+            "lo": 0.4494822551878139,
+            "hi": 0.5249035433694775
+          },
+          "ap": {
+            "point": 0.011079117398945418,
+            "lo": 0.010746231278352864,
+            "hi": 0.018988741284565996
+          },
+          "precision_at_50": 0.02,
+          "precision_at_100": 0.01,
+          "brier": 0.01331925607081946
+        },
+        "resolution_baseline_prevalence": {
+          "n": 12313,
+          "prevalence": 0.01331925607081946,
+          "auroc": {
+            "point": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ap": {
+            "point": 0.01941259695411472,
+            "lo": 0.011056211960330183,
+            "hi": 0.01849967109923969
+          },
+          "precision_at_50": 0.02,
+          "precision_at_100": 0.03,
+          "brier": 0.013141853488539398
+        },
+        "persistence_risk_from_model": {
+          "n": 12313,
+          "prevalence": 0.9866807439291806,
+          "auroc": {
+            "point": 0.5337654509354378,
+            "lo": 0.4842579667496459,
+            "hi": 0.5835112529561698
+          },
+          "ap": {
+            "point": 0.9871830407207566,
+            "lo": 0.984533677235114,
+            "hi": 0.9897277995712065
+          },
+          "precision_at_50": 1.0,
+          "precision_at_100": 1.0,
+          "brier": 0.01329387352536586
+        },
+        "coefficients_standardized": {
+          "intercept": -4.417309170519457,
+          "log_age": 0.250211363351297,
+          "avail_sev": 0.09974534428463612,
+          "unavailable": 0.14852395088511744,
+          "limited": -0.07942957158476482,
+          "available": -0.05148041871157869,
+          "company_share": -0.07594195821230437,
+          "category_share": -0.691587570391713,
+          "injectable": 0.5614295790528235,
+          "tablet_oral": 0.9286683361191264
+        },
+        "heldout_last_origin_resolution": {
+          "origin": "2026-12-02",
+          "model": {
+            "n": 1097,
+            "prevalence": 0.0054694621695533276,
+            "auroc": {
+              "point": 0.8518179040635503,
+              "lo": 0.5900151161623765,
+              "hi": 0.9918251447082606
+            },
+            "ap": {
+              "point": 0.13872109029726906,
+              "lo": 0.015209891346649417,
+              "hi": 0.4050290100725189
+            },
+            "precision_at_50": 0.06,
+            "precision_at_100": 0.04,
+            "brier": 0.005357492444717977
+          }
+        },
+        "n_cases_total": 16910,
+        "resolution_prevalence_by_origin": {
+          "2026-08-25": 0.01038961038961039,
+          "2026-09-01": 0.025261324041811847,
+          "2026-09-08": 0.032034632034632034,
+          "2026-09-15": 0.006145741878841089,
+          "2026-09-22": 0.02280701754385965,
+          "2026-09-29": 0.014964788732394365,
+          "2026-10-06": 0.0035714285714285713,
+          "2026-10-13": 0.004448398576512456,
+          "2026-10-20": 0.00267379679144385,
+          "2026-10-27": 0.03996447602131439,
+          "2026-11-03": 0.037719298245614034,
+          "2026-11-10": 0.0009107468123861566,
+          "2026-11-17": 0.0081374321880651,
+          "2026-11-25": 0.004528985507246377,
+          "2026-12-02": 0.0054694621695533276
+        }
+      },
+      "28": {
+        "protocol": "walk_forward_temporal",
+        "label_primary": "resolved_or_delisted_within_horizon",
+        "train_min_origins": 4,
+        "test_origins": [
+          "2026-09-22",
+          "2026-09-29",
+          "2026-10-06",
+          "2026-10-13",
+          "2026-10-20",
+          "2026-10-27",
+          "2026-11-03",
+          "2026-11-10",
+          "2026-11-17"
+        ],
+        "n_test": 10112,
+        "resolution_model_logistic_ridge": {
+          "n": 10112,
+          "prevalence": 0.023734177215189875,
+          "auroc": {
+            "point": 0.6760439880470016,
+            "lo": 0.6383563033380506,
+            "hi": 0.7164107333862381
+          },
+          "ap": {
+            "point": 0.06175244293757534,
+            "lo": 0.0488692597109689,
+            "hi": 0.07781333691644202
+          },
+          "precision_at_50": 0.04,
+          "precision_at_100": 0.05,
+          "brier": 0.022863939297655515
+        },
+        "resolution_baseline_younger_age": {
+          "n": 10112,
+          "prevalence": 0.023734177215189875,
+          "auroc": {
+            "point": 0.6455771373581848,
+            "lo": 0.6209153711815346,
+            "hi": 0.6725031822421306
+          },
+          "ap": {
+            "point": 0.03322150961062119,
+            "lo": 0.02878124183711466,
+            "hi": 0.0378132677581827
+          },
+          "precision_at_50": 0.0,
+          "precision_at_100": 0.0,
+          "brier": 0.023734177215189875
+        },
+        "resolution_baseline_less_severe_availability": {
+          "n": 10112,
+          "prevalence": 0.023734177215189875,
+          "auroc": {
+            "point": 0.5556367335224203,
+            "lo": 0.5241351199648749,
+            "hi": 0.5828183257303354
+          },
+          "ap": {
+            "point": 0.03504926523482288,
+            "lo": 0.023335466391022942,
+            "hi": 0.034412313557972404
+          },
+          "precision_at_50": 0.0,
+          "precision_at_100": 0.01,
+          "brier": 0.023734177215189875
+        },
+        "resolution_baseline_prevalence": {
+          "n": 10112,
+          "prevalence": 0.023734177215189875,
+          "auroc": {
+            "point": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          },
+          "ap": {
+            "point": 0.025884998076807487,
+            "lo": 0.019868661232621865,
+            "hi": 0.029652500057775668
+          },
+          "precision_at_50": 0.04,
+          "precision_at_100": 0.03,
+          "brier": 0.023170866047107837
+        },
+        "persistence_risk_from_model": {
+          "n": 10112,
+          "prevalence": 0.9762658227848101,
+          "auroc": {
+            "point": 0.6760439880470016,
+            "lo": 0.6394508543535037,
+            "hi": 0.7112368439359981
+          },
+          "ap": {
+            "point": 0.9864336342305519,
+            "lo": 0.9834744706554972,
+            "hi": 0.9890427118834174
+          },
+          "precision_at_50": 1.0,
+          "precision_at_100": 0.99,
+          "brier": 0.022863939297655518
+        },
+        "coefficients_standardized": {
+          "intercept": -3.9967700126935344,
+          "log_age": 0.35142254593553246,
+          "avail_sev": 0.04401799321881095,
+          "unavailable": 0.1186632672176119,
+          "limited": -0.12122092154784128,
+          "available": 0.022778632038611232,
+          "company_share": 0.05409557409042071,
+          "category_share": -0.944679088917792,
+          "injectable": 0.651742698556679,
+          "tablet_oral": 1.3114809766939095
+        },
+        "heldout_last_origin_resolution": {
+          "origin": "2026-11-17",
+          "model": {
+            "n": 1106,
+            "prevalence": 0.007233273056057866,
+            "auroc": {
+              "point": 0.6815232240437158,
+              "lo": 0.4388046222907699,
+              "hi": 0.9372777997707479
+            },
+            "ap": {
+              "point": 0.08492069450690307,
+              "lo": 0.014457286212149124,
+              "hi": 0.24047698572701426
+            },
+            "precision_at_50": 0.08,
+            "precision_at_100": 0.04,
+            "brier": 0.007580731230774218
+          }
+        },
+        "n_cases_total": 14709,
+        "resolution_prevalence_by_origin": {
+          "2026-08-25": 0.0354978354978355,
+          "2026-09-01": 0.029616724738675958,
+          "2026-09-08": 0.045021645021645025,
+          "2026-09-15": 0.01755926251097454,
+          "2026-09-22": 0.021929824561403508,
+          "2026-09-29": 0.017605633802816902,
+          "2026-10-06": 0.0035714285714285713,
+          "2026-10-13": 0.04181494661921708,
+          "2026-10-20": 0.0392156862745098,
+          "2026-10-27": 0.03641207815275311,
+          "2026-11-03": 0.042105263157894736,
+          "2026-11-10": 0.00273224043715847,
+          "2026-11-17": 0.007233273056057866
+        }
+      }
+    },
+    "category_incidence_ranking": {
+      "task": "category_next_week_incidence_ranking",
+      "n_origins": 15,
+      "mean_spearman": 0.2003313318947994,
+      "mean_precision_at_3": 0.33333333333333326,
+      "mean_spearman_blend": -0.17418030370042753,
+      "mean_precision_at_3_blend": 0.31111111111111106,
+      "spearman_ci95": {
+        "mean": 0.2003313318947994,
+        "lo": 0.08272121424327307,
+        "hi": 0.33058618359624553
+      },
+      "precision_at_3_ci95": {
+        "mean": 0.33333333333333326,
+        "lo": 0.22222222222222227,
+        "hi": 0.4444444444444444
+      },
+      "per_origin": [
+        {
+          "origin": "2026-09-01",
+          "n_categories": 20,
+          "spearman_recent": 0.12481203007518797,
+          "spearman_blend": -0.0631578947368421,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.6666666666666666,
+          "max_true_new": 8.0
+        },
+        {
+          "origin": "2026-09-08",
+          "n_categories": 21,
+          "spearman_recent": 0.14805194805194805,
+          "spearman_blend": 0.2571428571428571,
+          "precision_at_3_recent": 0.6666666666666666,
+          "precision_at_3_blend": 0.6666666666666666,
+          "max_true_new": 6.0
+        },
+        {
+          "origin": "2026-09-15",
+          "n_categories": 18,
+          "spearman_recent": -0.281733746130031,
+          "spearman_blend": -0.31475748194014447,
+          "precision_at_3_recent": 0.0,
+          "precision_at_3_blend": 0.0,
+          "max_true_new": 3.0
+        },
+        {
+          "origin": "2026-09-22",
+          "n_categories": 17,
+          "spearman_recent": 0.35539215686274517,
+          "spearman_blend": 0.24019607843137256,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.6666666666666666,
+          "max_true_new": 3.0
+        },
+        {
+          "origin": "2026-09-29",
+          "n_categories": 17,
+          "spearman_recent": -0.24509803921568632,
+          "spearman_blend": -0.627450980392157,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.3333333333333333,
+          "max_true_new": 3.0
+        },
+        {
+          "origin": "2026-10-06",
+          "n_categories": 17,
+          "spearman_recent": 0.30147058823529416,
+          "spearman_blend": -0.465686274509804,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.3333333333333333,
+          "max_true_new": 6.0
+        },
+        {
+          "origin": "2026-10-13",
+          "n_categories": 18,
+          "spearman_recent": 0.7667698658410733,
+          "spearman_blend": -0.6367389060887513,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.0,
+          "max_true_new": 4.0
+        },
+        {
+          "origin": "2026-10-20",
+          "n_categories": 19,
+          "spearman_recent": -0.0017543859649122807,
+          "spearman_blend": 0.10350877192982455,
+          "precision_at_3_recent": 0.0,
+          "precision_at_3_blend": 0.0,
+          "max_true_new": 24.0
+        },
+        {
+          "origin": "2026-10-27",
+          "n_categories": 18,
+          "spearman_recent": -0.0010319917440660476,
+          "spearman_blend": 0.009287925696594427,
+          "precision_at_3_recent": 0.0,
+          "precision_at_3_blend": 0.0,
+          "max_true_new": 8.0
+        },
+        {
+          "origin": "2026-11-03",
+          "n_categories": 17,
+          "spearman_recent": 0.09803921568627452,
+          "spearman_blend": -0.19607843137254904,
+          "precision_at_3_recent": 0.6666666666666666,
+          "precision_at_3_blend": 0.6666666666666666,
+          "max_true_new": 2.0
+        },
+        {
+          "origin": "2026-11-10",
+          "n_categories": 18,
+          "spearman_recent": 0.3065015479876161,
+          "spearman_blend": -0.23013415892672856,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.3333333333333333,
+          "max_true_new": 4.0
+        },
+        {
+          "origin": "2026-11-17",
+          "n_categories": 20,
+          "spearman_recent": 0.4541353383458646,
+          "spearman_blend": -0.3037593984962406,
+          "precision_at_3_recent": 0.6666666666666666,
+          "precision_at_3_blend": 0.3333333333333333,
+          "max_true_new": 1.0
+        },
+        {
+          "origin": "2026-11-25",
+          "n_categories": 20,
+          "spearman_recent": 0.3533834586466165,
+          "spearman_blend": -0.45563909774436084,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.3333333333333333,
+          "max_true_new": 2.0
+        },
+        {
+          "origin": "2026-12-02",
+          "n_categories": 18,
+          "spearman_recent": 0.4324045407636739,
+          "spearman_blend": 0.08771929824561403,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.0,
+          "max_true_new": 25.0
+        },
+        {
+          "origin": "2026-12-09",
+          "n_categories": 17,
+          "spearman_recent": 0.1936274509803922,
+          "spearman_blend": -0.01715686274509804,
+          "precision_at_3_recent": 0.3333333333333333,
+          "precision_at_3_blend": 0.3333333333333333,
+          "max_true_new": 7.0
+        }
+      ],
+      "baseline_note": "Primary category score = prior-week new-key count (recent incidence). Blend score adds active-list share and unavailable fraction."
+    }
+  },
+  "incidence_forecasting": {
+    "task": "shortage_incidence_forecasting",
+    "shortsupply_weekly_total": {
+      "n_weeks": 17,
+      "date_start": "2026-08-25",
+      "date_end": "2026-12-15",
+      "mean_new_keys_per_week": 11.411764705882353,
+      "evaluation": {
+        "n_origins": 6,
+        "horizon": 4,
+        "primary_model": "ma",
+        "models": {
+          "ma": {
+            "wape": 0.914715719060486,
+            "mae": 11.395833333333334
+          },
+          "last": {
+            "wape": 1.1872909698956948,
+            "mae": 14.791666666666666
+          },
+          "mean": {
+            "wape": 0.7295361643163331,
+            "mae": 9.088804713804713
+          },
+          "harmonic": {
+            "wape": 4.650274886067729,
+            "mae": 57.93467462245422
+          }
+        },
+        "wape_primary": 0.914715719060486,
+        "wape_last_value": 1.1872909698956948,
+        "wape_mean": 0.7295361643163331,
+        "wape_harmonic": 4.650274886067729,
+        "wape_gain_ma_vs_last": 0.22957746478873242,
+        "last_origin_index": 13,
+        "last_actual": [
+          5.0,
+          3.0,
+          32.0,
+          11.0
+        ],
+        "last_ma": [
+          18.0,
+          18.0,
+          18.0,
+          18.0
+        ],
+        "last_last_value": [
+          11.0,
+          11.0,
+          11.0,
+          11.0
+        ],
+        "note": "On short weekly snapshot diffs, moving-average is the primary incidence model; harmonic regression is reported for completeness and may underperform on bursty series.",
+        "wape_primary_ci95": {
+          "lo": 0.5466188073424003,
+          "hi": 0.901164102574769
+        },
+        "wape_gain_ma_vs_last_ci95": {
+          "lo": 0.15890408845879067,
+          "hi": 0.33737296126846644
+        }
+      },
+      "series": [
+        {
+          "date": "2026-08-25",
+          "new_keys": 0.0
+        },
+        {
+          "date": "2026-09-01",
+          "new_keys": 4.0
+        },
+        {
+          "date": "2026-09-08",
+          "new_keys": 19.0
+        },
+        {
+          "date": "2026-09-15",
+          "new_keys": 20.0
+        },
+        {
+          "date": "2026-09-22",
+          "new_keys": 7.0
+        },
+        {
+          "date": "2026-09-29",
+          "new_keys": 7.0
+        },
+        {
+          "date": "2026-10-06",
+          "new_keys": 4.0
+        },
+        {
+          "date": "2026-10-13",
+          "new_keys": 6.0
+        },
+        {
+          "date": "2026-10-20",
+          "new_keys": 4.0
+        },
+        {
+          "date": "2026-10-27",
+          "new_keys": 39.0
+        },
+        {
+          "date": "2026-11-03",
+          "new_keys": 19.0
+        },
+        {
+          "date": "2026-11-10",
+          "new_keys": 3.0
+        },
+        {
+          "date": "2026-11-17",
+          "new_keys": 11.0
+        },
+        {
+          "date": "2026-11-25",
+          "new_keys": 5.0
+        },
+        {
+          "date": "2026-12-02",
+          "new_keys": 3.0
+        },
+        {
+          "date": "2026-12-09",
+          "new_keys": 32.0
+        },
+        {
+          "date": "2026-12-15",
+          "new_keys": 11.0
+        }
+      ]
+    },
+    "shortsupply_weekly_top_categories": {
+      "Cardiovascular": {
+        "wape_ma": 1.0405405405264792,
+        "wape_last": 1.3513513513330897,
+        "wape_gain_ma_vs_last": 0.22999999999999998,
+        "n_origins": 6
+      },
+      "Hematology": {
+        "wape_ma": 2.9387755101441067,
+        "wape_last": 2.9591836734089965,
+        "wape_gain_ma_vs_last": 0.006896551724137945,
+        "n_origins": 6
+      },
+      "Anti-Infective": {
+        "wape_ma": 1.0490196078225684,
+        "wape_last": 1.5098039215390235,
+        "wape_gain_ma_vs_last": 0.30519480519480513,
+        "n_origins": 6
+      },
+      "Anesthesia": {
+        "wape_ma": 2.0416666665815972,
+        "wape_last": 2.3333333332361113,
+        "wape_gain_ma_vs_last": 0.125,
+        "n_origins": 6
+      },
+      "Oncology": {
+        "wape_ma": 1.2916666666128471,
+        "wape_last": 1.7499999999270834,
+        "wape_gain_ma_vs_last": 0.261904761904762,
+        "n_origins": 6
+      },
+      "Analgesia/Addiction": {
+        "wape_ma": 2.071428571132653,
+        "wape_last": 1.857142856877551,
+        "wape_gain_ma_vs_last": -0.11538461538461542,
+        "n_origins": 6
+      },
+      "Endocrinology/Metabolism": {
+        "wape_ma": 1.047619047569161,
+        "wape_last": 1.5714285713537415,
+        "wape_gain_ma_vs_last": 0.33333333333333337,
+        "n_origins": 6
+      },
+      "Transplant": {
+        "wape_ma": 1.4285714284693878,
+        "wape_last": 2.1428571427040817,
+        "wape_gain_ma_vs_last": 0.33333333333333337,
+        "n_origins": 6
+      }
+    },
+    "openfda_monthly_new_postings_2022plus": {
+      "n_months": 38,
+      "months": [
+        "2022-01-01",
+        "2022-02-01",
+        "2022-03-01",
+        "2022-05-01",
+        "2022-06-01",
+        "2022-07-01",
+        "2022-08-01",
+        "2022-10-01",
+        "2023-01-01",
+        "2023-02-01",
+        "2023-03-01",
+        "2023-04-01",
+        "2023-07-01",
+        "2023-08-01",
+        "2023-09-01",
+        "2023-10-01",
+        "2023-11-01",
+        "2023-12-01",
+        "2024-01-01",
+        "2024-10-01",
+        "2024-11-01",
+        "2025-01-01",
+        "2025-02-01",
+        "2025-03-01",
+        "2025-05-01",
+        "2025-12-01",
+        "2026-01-01",
+        "2026-02-01",
+        "2026-03-01",
+        "2026-04-01",
+        "2026-05-01",
+        "2026-06-01",
+        "2026-07-01",
+        "2026-08-01",
+        "2026-09-01",
+        "2026-10-01",
+        "2026-11-01",
+        "2026-12-01"
+      ],
+      "evaluation": {
+        "n_origins": 17,
+        "horizon": 3,
+        "primary_model": "ma",
+        "models": {
+          "ma": {
+            "wape": 0.5157621707896921,
+            "mae": 12.67156862745098
+          },
+          "last": {
+            "wape": 0.47725458898605166,
+            "mae": 11.72549019607843
+          },
+          "mean": {
+            "wape": 0.6915465872322702,
+            "mae": 16.99035046672012
+          },
+          "harmonic": {
+            "wape": 0.9006976762950046,
+            "mae": 22.128905654873364
+          }
+        },
+        "wape_primary": 0.5157621707896921,
+        "wape_last_value": 0.47725458898605166,
+        "wape_mean": 0.6915465872322702,
+        "wape_harmonic": 0.9006976762950046,
+        "wape_gain_ma_vs_last": -0.08068561872909696,
+        "last_origin_index": 35,
+        "last_actual": [
+          55.0,
+          19.0,
+          43.0
+        ],
+        "last_ma": [
+          37.25,
+          37.25,
+          37.25
+        ],
+        "last_last_value": [
+          17.0,
+          17.0,
+          17.0
+        ],
+        "note": "On short weekly snapshot diffs, moving-average is the primary incidence model; harmonic regression is reported for completeness and may underperform on bursty series."
+      },
+      "limitation": "openFDA removes many resolved shortages after ~6 months; monthly incidence reconstructed from surviving records is biased for older months. Primary incidence evidence uses ShortSupply snapshot diffs."
+    },
+    "openfda_status_counts": {
+      "current": 1113,
+      "resolved": 60,
+      "to_be_discontinued": 423
+    },
+    "openfda_n_records": 1596
+  },
+  "headline": {
+    "resolution_28d_auroc_model": 0.6760439880470016,
+    "resolution_28d_auroc_model_ci95": {
+      "lo": 0.6383563033380506,
+      "hi": 0.7164107333862381
+    },
+    "resolution_28d_ap_model": 0.06175244293757534,
+    "resolution_28d_auroc_age_baseline": 0.6455771373581848,
+    "resolution_28d_prevalence": 0.023734177215189875,
+    "resolution_28d_n_test": 10112,
+    "persistence_risk_28d_auroc": 0.6760439880470016,
+    "category_ranking_mean_spearman": 0.2003313318947994,
+    "category_ranking_mean_precision_at_3": 0.33333333333333326,
+    "incidence_weekly_wape_ma": 0.914715719060486,
+    "incidence_weekly_wape_last": 1.1872909698956948,
+    "incidence_weekly_wape_gain_ma_vs_last": 0.22957746478873242,
+    "incidence_weekly_wape_ma_ci95": {
+      "lo": 0.5466188073424003,
+      "hi": 0.901164102574769
+    }
+  },
+  "figures": {
+    "fig1": "figures/fig1_incidence_weekly.png",
+    "fig2": "figures/fig2_resolution_pr.png",
+    "fig3": "figures/fig3_resolution_metrics.png",
+    "fig4": "figures/fig4_incidence_wape_gain.png",
+    "fig5": "figures/fig5_category_ranking.png"
+  },
+  "limits": [
+    "Public shortage list timelines are not hospital inventory or demand telemetry.",
+    "Most Current listings persist over 14\u201328 days; resolution is a rare event in this window.",
+    "openFDA purges many resolved shortages; monthly incidence from the live feed is survivor-biased.",
+    "ShortSupply window used here is weekly snapshots from 2026-08-25 to 2026-12-15.",
+    "Moving-average is the primary incidence model on short bursty weekly diffs; harmonic may underperform.",
+    "Models are decision-support ranking/forecast prototypes only \u2014 not clinical or procurement systems.",
+    "No closed-loop ordering, no patient-level data, no claim of shortage prevention."
+  ]
+}
